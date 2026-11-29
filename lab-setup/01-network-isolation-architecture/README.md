@@ -64,19 +64,22 @@ To install upstream APT packages and container images without exposing a vulnera
 
 ## 5. Verification & Connectivity Matrix
 
-### Diagnostic 1: Verify Air-Gap Interface State (`container-soc-node`)
-Confirm that no external interface or default route exists on the target server:
+### Diagnostic 1: Air-Gap Interface State Verification (`container-soc-node`)
+Following Stage 2 isolation, `ip -br a` was executed on `container-soc-node` to verify that the external NAT adapter (`enp0s3`) was completely detached from the guest OS and no external routing path remained active:
 
 ```bash
 ip -br a
 ```
 
-**Expected Output:**
-```text
-lo               UNKNOWN        127.0.0.1/8 ::1/128
-enp0s8           UP             10.10.20.10/24 fe80::a00:27ff:feb3:d5fc/64
-docker0          DOWN           172.17.0.1/16
-```
+![Air-Gap Interface Verification](airgap-ip-verification.png)
+
+#### Telemetry & Interface Breakdown
+| Interface | Operational State | Assigned Address | Security Verification Result |
+| :--- | :---: | :--- | :--- |
+| **`lo`** | `UNKNOWN` (Loopback) | `127.0.0.1/8` | Standard local inter-process communication |
+| **`enp0s8`** | `UP` | `10.10.20.10/24` | Only active physical NIC; isolated on `intnet-lab02` with no default gateway |
+| **`docker0`** | `DOWN` | `172.17.0.1/16` | Default Docker bridge network initialized and awaiting container workloads |
+| **`enp0s3`** | *Absent* | *None* | Confirms complete hardware-level detachment of the upstream NAT interface |
 
 ### Diagnostic 2: Administrative SSH Pivot Chain
 Verify end-to-end administrative access from the Windows workstation through `attacker-client` into the air-gapped node:
