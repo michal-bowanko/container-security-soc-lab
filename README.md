@@ -38,11 +38,11 @@ Click any module link to jump into the technical build specifications, command r
 <summary><b>🔷 Core Infrastructure & Security Nodes</b></summary>
 <br>
 
-* **[Module 01: Air-Gapped Network Architecture & Hypervisor Isolation](lab-setup/01-network-isolation-architecture.md)**
+* **[Module 01: Air-Gapped Network Architecture & Hypervisor Isolation](lab-setup/01-network-isolation-architecture/README.md)**
   * **Role:** Network Segmentation, SSH Jump Host (`10.10.20.20`), Air-Gap Enforcement (`10.10.20.0/24`).
   * **Highlights:** Two-stage offline provisioning workflow, VirtualBox internal bus (`intnet-lab02`) with zero outbound NAT/gateway, and administrative SSH pivot chain.
 
-* **[Module 02: Docker Engine & Falco eBPF Runtime Sensor Provisioning](lab-setup/02-docker-falco-provisioning.md)**
+* **[Module 02: Docker Engine & Falco eBPF Runtime Sensor Provisioning](lab-setup/02-docker-falco-provisioning/README.md)**
   * **Role:** Container Runtime Host (`10.10.20.10`), Kernel-Space Syscall Sensor (`modern-bpf`), JSON Telemetry Pipeline.
   * **Highlights:** Structured `/var/log/falco/events.json` ingestion stream, pre-cached offline container images (`alpine:latest`, `python:3.11-slim`), and MITRE ATT&CK `T1555` baseline validation.
 
