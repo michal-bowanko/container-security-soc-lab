@@ -9,6 +9,20 @@
 
 ---
 
+## Overview & Engineering Objectives
+
+This repository documents the end-to-end design, deployment, and offensive/defensive validation of an **air-gapped Container Security & Runtime Threat Detection Laboratory**. Built on isolated Ubuntu Server 24.04 LTS virtual machines within Oracle VirtualBox, the environment bridges **Red Team adversary emulation** with **Blue Team kernel-level telemetry analysis**.
+
+Rather than relying on static image scanning alone, this lab focuses on **runtime behavioral detection**—capturing live system calls via **Falco (`modern-bpf`)** as container workloads are exploited, escalated, and escaped in real time.
+
+### Core Capabilities & Workflow
+* **Strict Air-Gap Isolation (`lab-setup/`):** Zero outbound internet access or default gateway on the target container host (`10.10.20.10/24`), managed exclusively via a dedicated SSH jump host (`10.10.20.20/24`).
+* **Kernel-Space Telemetry (`modern-bpf`):** Real-time syscall instrumentation (`execve`, `openat`, `socket`) streaming structured JSON alerts mapped to the **MITRE ATT&CK** framework.
+* **Adversary Simulations (`simulations/`):** Modular attack chains covering container misconfigurations (`docker.sock` exposure, privileged containers), web application RCE, and post-exploitation triage.
+* **SOC Incident Response:** Forensic timeline reconstruction using `jq`, alert triage matrices, and actionable hardening/remediation controls for each scenario.
+
+---  
+
 ## Laboratory Architecture
 
 ![Network Topology](lab-setup/assets/network-architecture.png)
@@ -26,7 +40,7 @@ Every attack conducted in this range is systematically documented through exploi
 | ID | Incident / Attack Scenario | Threat Actor Profile | MITRE ATT&CK Tactic | Investigation Report |
 | :---: | :--- | :--- | :--- | :---: |
 | **`SIM-01`** | Container Escape via Exposed `docker.sock` | Privilege Escalation / Container Breakout | `T1611` (Escape to Host)<br>`T1003.008` (`/etc/shadow`) | [📄 View Incident Report](./simulations/SIM-01-docker-sock-escape/README.md) |
-| **`SIM-02`** | Remote Code Execution (RCE) in Containerized Web App | Initial Access / Command Execution | `T1190` (Exploit Public-Facing App)<br>`T1059.004` (Unix Shell) |  *Planned* |
+| **`SIM-02`** | Remote Code Execution (RCE) in Containerized Web App | Initial Access / Command Execution | `T1190` (Exploit Public-Facing App)<br>`T1059.004` (Unix Shell) |   |
 
 ---
 
