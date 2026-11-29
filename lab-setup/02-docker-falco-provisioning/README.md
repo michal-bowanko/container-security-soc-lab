@@ -14,28 +14,28 @@
 Falco operates directly in kernel space via eBPF probes (`modern-bpf`), eliminating the need for external kernel modules while capturing real-time system calls (`open`, `execve`, `socket`, `ptrace`) across both the host OS and isolated Docker containers.
 
 ```text
-+-------------------------------------------------------------------+
-|                     container-soc-node (Ubuntu 24.04)             |
-|                                                                   |
-|  +---------------------------+     +---------------------------+  |
-|  |   Docker Containers       |     |   Host User Space         |  |
-|  |  (alpine / python-slim)   |     |  (sshd, systemd, bash)    |  |
-|  +-------------+-------------+     +-------------+-------------+  |
-|                |                                 |                |
-|                +----------------+----------------+                |
-|                                 | Syscalls (execve, openat, etc.) |
-|                                 v                                 |
-|  +-------------------------------------------------------------+  |
-|  |              Linux Kernel (eBPF Ring Buffer)                |  |
-|  |                 Falco modern-bpf Probe                      |  |
-|  +------------------------------+------------------------------+  |
-|                                 |                                 |
-|                                 v                                 |
-|  +-------------------------------------------------------------+  |
-|  |         Falco Rules Engine (/etc/falco/falco_rules.yaml)    |  |
-|  |     Output Pipeline -> /var/log/falco/events.json (JSON)    |  |
-|  +-------------------------------------------------------------+  |
-+-------------------------------------------------------------------+
+                              +-------------------------------------------------------------------+
+                              |                     container-soc-node (Ubuntu 24.04)             |
+                              |                                                                   |
+                              |  +---------------------------+     +---------------------------+  |
+                              |  |   Docker Containers       |     |   Host User Space         |  |
+                              |  |  (alpine / python-slim)   |     |  (sshd, systemd, bash)    |
+                              |  +-------------+-------------+     +-------------+-------------+  |
+                              |                |                                 |                |
+                              |                +----------------+----------------+                |
+                              |                                 | Syscalls (execve, openat, etc.) |
+                              |                                 v                                 |
+                              |  +-------------------------------------------------------------+  |
+                              |  |              Linux Kernel (eBPF Ring Buffer)                |  |
+                              |  |                 Falco modern-bpf Probe                      |  |
+                              |  +------------------------------+------------------------------+  |
+                              |                                 |                                 |
+                              |                                 v                                 |
+                              |  +-------------------------------------------------------------+  |
+                              |  |         Falco Rules Engine (/etc/falco/falco_rules.yaml)    |  |
+                              |  |     Output Pipeline -> /var/log/falco/events.json (JSON)    |  |
+                              |  +-------------------------------------------------------------+  |
+                              +-------------------------------------------------------------------+
 ```
 
 ---
@@ -61,13 +61,20 @@ sudo apt-get update && sudo apt-get install -y docker-ce docker-ce-cli container
 sudo usermod -aG docker $USER
 ```
 
-### Pre-Cached Local Base Images
-Downloaded prior to detaching the NAT interface to support offline scenario execution:
+### 2.1 Pre-Cached Local Base Images (Offline Preparation)
+Prior to detaching the external NAT adapter (`enp0s3`) to enforce the air-gap boundary, lightweight container images required for adversary simulations were pulled into the local Docker daemon cache:
 
 ```bash
 sudo docker pull alpine:latest
 sudo docker pull python:3.11-slim
 ```
+
+![Local Container Images Pre-Cached](docker-images-pull.png)
+
+| Image Repository | Tag | Purpose in Laboratory |
+| :--- | :---: | :--- |
+| **`alpine`** | `latest` | Minimalist Linux image used for container escape (`docker.sock`) and privilege escalation simulations |
+| **`python`** | `3.11-slim` | Base runtime environment for vulnerable web application RCE scenarios |
 
 ---
 
@@ -112,6 +119,8 @@ To verify end-to-end syscall capture from container namespace to JSON log output
 sudo docker run --rm alpine sh -c "cat /etc/shadow > /dev/null"
 sudo tail -n 1 /var/log/falco/events.json | jq .
 ```
+
+![Falco Baseline JSON Alert](falco-baseline-alert.png)
 
 ### Captured Telemetry Evidence (`MITRE ATT&CK T1555`)
 ```json
