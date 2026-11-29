@@ -1,0 +1,52 @@
+# Container Security & Runtime Threat Detection Lab
+
+![Platform](https://img.shields.io/badge/Platform-Ubuntu_24.04_LTS-E95420?style=flat-square&logo=ubuntu)
+![Container](https://img.shields.io/badge/Container-Docker_CE-2496ED?style=flat-square&logo=docker)
+![Runtime IDS](https://img.shields.io/badge/Runtime_IDS-Falco_modern--bpf-00AEC7?style=flat-square&logo=falco)
+![Network](https://img.shields.io/badge/Topology-Air--Gapped_Lab-red?style=flat-square)
+
+> **Repository Scope:** Air-gapped container security range built on Ubuntu Server 24.04 LTS, Docker CE, and Falco (`modern-bpf`) for adversary simulations, container escape analysis, and kernel-level runtime threat detection.
+
+---
+
+## Laboratory Architecture
+
+![Network Topology](lab-setup/assets/network-architecture.png)
+
+---
+
+## Threat Simulation & Incident Response Portfolio
+
+Every attack conducted in this range is systematically documented through exploit chains, raw Falco eBPF telemetry, and mitigation controls:
+
+```text
+[ Adversary Action ] ──▶ [ Kernel Syscall Capture ] ──▶ [ Falco JSON Alert Triaged ] ──▶ [ Hardening & Mitigation ]
+```
+
+| ID | Incident / Attack Scenario | Threat Actor Profile | MITRE ATT&CK Tactic | Investigation Report |
+| :---: | :--- | :--- | :--- | :---: |
+| **`SIM-01`** | Container Escape via Exposed `docker.sock` | Privilege Escalation / Container Breakout | `T1611` (Escape to Host)<br>`T1003.008` (`/etc/shadow`) |  *In Progress* |
+| **`SIM-02`** | Remote Code Execution (RCE) in Containerized Web App | Initial Access / Command Execution | `T1190` (Exploit Public-Facing App)<br>`T1059.004` (Unix Shell) |  *Planned* |
+
+---
+
+## Laboratory Blueprint & Node Breakdown
+
+Click any module link to jump into the technical build specifications, command runbooks, and verification procedures:
+
+<details open>
+<summary><b>🔷 Core Infrastructure & Security Nodes</b></summary>
+<br>
+
+* **[Module 01: Air-Gapped Network Architecture & Hypervisor Isolation](lab-setup/01-network-isolation-architecture.md)**
+  * **Role:** Network Segmentation, SSH Jump Host (`10.10.20.20`), Air-Gap Enforcement (`10.10.20.0/24`).
+  * **Highlights:** Two-stage offline provisioning workflow, VirtualBox internal bus (`intnet-lab02`) with zero outbound NAT/gateway, and administrative SSH pivot chain.
+
+* **[Module 02: Docker Engine & Falco eBPF Runtime Sensor Provisioning](lab-setup/02-docker-falco-provisioning.md)**
+  * **Role:** Container Runtime Host (`10.10.20.10`), Kernel-Space Syscall Sensor (`modern-bpf`), JSON Telemetry Pipeline.
+  * **Highlights:** Structured `/var/log/falco/events.json` ingestion stream, pre-cached offline container images (`alpine:latest`, `python:3.11-slim`), and MITRE ATT&CK `T1555` baseline validation.
+
+</details>
+
+---
+
