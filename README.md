@@ -25,7 +25,7 @@ Every attack conducted in this range is systematically documented through exploi
 
 | ID | Incident / Attack Scenario | Threat Actor Profile | MITRE ATT&CK Tactic | Investigation Report |
 | :---: | :--- | :--- | :--- | :---: |
-| **`SIM-01`** | Container Escape via Exposed `docker.sock` | Privilege Escalation / Container Breakout | `T1611` (Escape to Host)<br>`T1003.008` (`/etc/shadow`) | ./simulations/SIM-01-docker-sock-escape/README.md |
+| **`SIM-01`** | Container Escape via Exposed `docker.sock` | Privilege Escalation / Container Breakout | `T1611` (Escape to Host)<br>`T1003.008` (`/etc/shadow`) | [📄 View Incident Report](./simulations/SIM-01-docker-sock-escape/README.md) |
 | **`SIM-02`** | Remote Code Execution (RCE) in Containerized Web App | Initial Access / Command Execution | `T1190` (Exploit Public-Facing App)<br>`T1059.004` (Unix Shell) |  *Planned* |
 
 ---
